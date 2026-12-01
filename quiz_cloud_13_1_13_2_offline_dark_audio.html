@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Κουίζ: Εφαρμογές Νέφους (13.1 - 13.2) | Α΄ Λυκείου</title>
+    <style>
+        :root {
+            --bg: #f0f4f8;
+            --card: #ffffff;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --option-bg: #ffffff;
+            --option-hover: #eff6ff;
+            --badge-bg: #dbeafe;
+            --progress-bg: #e2e8f0;
+            --success-bg: #dcfce7;
+            --success-border: #16a34a;
+            --success-text: #14532d;
+            --error-bg: #fee2e2;
+            --error-border: #dc2626;
+            --error-text: #7f1d1d;
+            --hint-bg: #fef9c3;
+            --hint-border: #ca8a04;
+            --hint-text: #713f12;
+            --btn-sec-bg: #e2e8f0;
+            --btn-sec-text: #1e293b;
+        }
+        body.dark {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: #334155;
+            --option-bg: #0f172a;
+            --option-hover: #1e3a8a;
+            --badge-bg: #1e3a8a;
+            --progress-bg: #334155;
+            --success-bg: #064e3b;
+            --success-border: #10b981;
+            --success-text: #d1fae5;
+            --error-bg: #7f1d1d;
+            --error-border: #ef4444;
+            --error-text: #fee2e2;
+            --hint-bg: #713f12;
+            --hint-border: #facc15;
+            --hint-text: #fef9c3;
+            --btn-sec-bg: #334155;
+            --btn-sec-text: #f1f5f9;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .container {
+            width: 100%;
+            max-width: 780px;
+            background: var(--card);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            padding: 32px;
+            margin-top: 10px;
+            transition: background-color 0.25s;
+        }
+        header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        header h1 {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .icon-btn {
+            background: var(--btn-sec-bg);
+            color: var(--btn-sec-text);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .icon-btn:hover {
+            border-color: var(--primary);
+        }
+        .icon-btn.active {
+            background: var(--badge-bg);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--progress-bg);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            flex: 1;
+        }
+        .speak-btn {
+            background: var(--badge-bg);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: inherit;
+        }
+        .speak-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .option-btn {
+            text-align: left;
+            padding: 15px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: var(--option-bg);
+            font-size: 1.02rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-family: inherit;
+            line-height: 1.45;
+        }
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--option-hover);
+        }
+        .option-btn:disabled {
+            cursor: default;
+        }
+        .option-letter {
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 24px;
+        }
+        .option-btn.correct {
+            background: var(--success-bg);
+            border-color: var(--success-border);
+            color: var(--success-text);
+            font-weight: 600;
+        }
+        .option-btn.correct .option-letter { color: var(--success-text); }
+        .option-btn.wrong {
+            background: var(--error-bg);
+            border-color: var(--error-border);
+            color: var(--error-text);
+        }
+        .option-btn.wrong .option-letter { color: var(--error-text); }
+        .feedback-box {
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 0.98rem;
+        }
+        .feedback-box.correct {
+            background: var(--success-bg);
+            border-left: 5px solid var(--success-border);
+            color: var(--success-text);
+            display: block;
+        }
+        .feedback-box.wrong {
+            background: var(--error-bg);
+            border-left: 5px solid var(--error-border);
+            color: var(--error-text);
+            display: block;
+        }
+        .hint-box {
+            background: var(--hint-bg);
+            border-left: 5px solid var(--hint-border);
+            color: var(--hint-text);
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 0.95rem;
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 12px 22px;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: inherit;
+        }
+        .btn-hint {
+            background: var(--hint-bg);
+            color: var(--hint-text);
+            border: 1px solid var(--hint-border);
+        }
+        .btn-next {
+            background: var(--primary);
+            color: #fff;
+            margin-left: auto;
+            display: none;
+        }
+        .btn-next:hover { background: var(--primary-hover); }
+        .result-screen {
+            text-align: center;
+            display: none;
+            padding: 20px 0;
+        }
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--badge-bg);
+            border: 6px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .score-circle span {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--muted);
+        }
+        .result-msg {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .result-sub {
+            color: var(--muted);
+            margin-bottom: 26px;
+        }
+        .btn-restart {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-restart:hover { background: var(--primary-hover); }
+        footer {
+            margin-top: 18px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>☁️ Εφαρμογές Νέφους (13.1 – 13.2)</h1>
+            <div class="top-actions">
+                <button class="icon-btn active" id="sound-toggle" onclick="toggleSound()" title="Ενεργοποίηση/Απενεργοποίηση ηχητικών εφέ">🔊 Ήχος: Ναι</button>
+                <button class="icon-btn" id="tts-toggle" onclick="toggleAutoRead()" title="Αυτόματη εκφώνηση ερωτήσεων">🗣️ Αυτόματη Ανάγνωση: Όχι</button>
+                <button class="icon-btn" id="theme-toggle" onclick="toggleTheme()" title="Εναλλαγή φωτεινού/σκοτεινού θέματος">🌙 Dark Mode</button>
+            </div>
+        </header>
+
+        <div id="quiz-area">
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+            <div class="meta-row">
+                <span id="q-counter">Ερώτηση 1 από 10</span>
+                <span id="score-live">Σκορ: 0</span>
+            </div>
+            <div class="question-header">
+                <div class="question-text" id="question-text"></div>
+                <button class="speak-btn" onclick="readCurrentQuestion()" title="Εκφώνηση ερώτησης και επιλογών">🔊 Άκουσε</button>
+            </div>
+            <div class="options" id="options-container"></div>
+            <div class="hint-box" id="hint-box"></div>
+            <div class="feedback-box" id="feedback-box"></div>
+            <div class="controls">
+                <button class="btn btn-hint" id="hint-btn" onclick="toggleHint()">💡 Υπόδειξη</button>
+                <button class="btn btn-next" id="next-btn" onclick="nextQuestion()">Επόμενη Ερώτηση ➔</button>
+            </div>
+        </div>
+
+        <div class="result-screen" id="result-screen">
+            <div class="score-circle">
+                <div id="final-score">0/10</div>
+                <span>Βαθμολογία</span>
+            </div>
+            <div class="result-msg" id="result-msg"></div>
+            <div class="result-sub" id="result-sub"></div>
+            <button class="btn btn-restart" onclick="restartQuiz()">🔄 Επανάληψη Κουίζ</button>
+        </div>
+    </div>
+    <footer>Εφαρμογές Πληροφορικής Α΄ ΓΕΛ • Λειτουργεί 100% τοπικά χωρίς σύνδεση στο Διαδίκτυο</footer>
+
+    <script>
+        const questions = [
+            {
+                q: "Πώς λειτουργεί το «σύννεφο» σε σχέση με τις τεχνικές λεπτομέρειες των υποδομών για τον τελικό χρήστη;",
+                options: [
+                    { text: "Απαιτεί από τον χρήστη να ρυθμίζει χειροκίνητα τους διακομιστές", correct: false, rationale: "Ο χρήστης δεν χρειάζεται να γνωρίζει ή να ρυθμίζει την υποκείμενη τεχνική υποδομή." },
+                    { text: "Σκιάζει και καλύπτει τις τεχνικές λεπτομέρειες", correct: true, rationale: "Σωστά! Το νέφος λειτουργεί ως αφαίρεση που κρύβει την πολυπλοκότητα του υλικού και του δικτύου από τον χρήστη." },
+                    { text: "Εγκαθιστά όλο το υλικό τοπικά στον υπολογιστή του χρήστη", correct: false, rationale: "Οι υποδομές βρίσκονται απομακρυσμένα σε κέντρα δεδομένων και προσπελαύνονται μέσω δικτύου." },
+                    { text: "Επιτρέπει την πρόσβαση μόνο μέσω ενσύρματου τοπικού δικτύου", correct: false, rationale: "Οι υπηρεσίες νέφους είναι προσβάσιμες από παντού μέσω Διαδικτύου." }
+                ],
+                hint: "Σκεφτείτε τον συμβολισμό του «συννέφου» στα διαγράμματα δικτύων."
+            },
+            {
+                q: "Ποιο χαρακτηριστικό των υπηρεσιών νέφους περιγράφει τη δυνατότητα άμεσης χρήσης της υπηρεσίας χωρίς να απαιτείται ανθρώπινη παρέμβαση;",
+                options: [
+                    { text: "Εξυπηρέτηση κατ’ απαίτηση", correct: true, rationale: "Σωστά! Ο χρήστης αποκτά αυτόματα υπολογιστικούς πόρους όποτε τους χρειάζεται, χωρίς επικοινωνία με προσωπικό του παρόχου." },
+                    { text: "Οικονομία κλίμακας", correct: false, rationale: "Η οικονομία κλίμακας αφορά τη μείωση κόστους μέσω κοινής χρήσης πόρων." },
+                    { text: "Διαμοιρασμός πόρων", correct: false, rationale: "Ο διαμοιρασμός πόρων αναφέρεται στην εξυπηρέτηση πολλών χρηστών από τις ίδιες φυσικές υποδομές." },
+                    { text: "Ευρεία πρόσβαση δικτύου", correct: false, rationale: "Η ευρεία πρόσβαση αφορά τη σύνδεση από διάφορες συσκευές (κινητά, laptop, tablet)." }
+                ],
+                hint: "Αγγλικά αποδίδεται ως On-demand self-service."
+            },
+            {
+                q: "Μια διαδικτυακή εφαρμογή δέχεται ξαφνικά δεκαπλάσιο αριθμό επισκεπτών και το σύστημα προσαρμόζει αυτόματα τους πόρους του για να ανταποκριθεί. Ποιο χαρακτηριστικό του νέφους αξιοποιείται;",
+                options: [
+                    { text: "Γρήγορη ευελιξία", correct: true, rationale: "Σωστά! Η γρήγορη ευελιξία (rapid elasticity) επιτρέπει την άμεση κλιμάκωση των πόρων προς τα πάνω ή προς τα κάτω." },
+                    { text: "Στατική δέσμευση υλικού", correct: false, rationale: "Στο νέφος οι πόροι δεν είναι στατικοί, αλλά δυναμικά μεταβαλλόμενοι." },
+                    { text: "Τοπική επεξεργασία δεδομένων", correct: false, rationale: "Η επεξεργασία γίνεται στους απομακρυσμένους servers του παρόχου." },
+                    { text: "Ανώνυμη μεταφορά αρχείων", correct: false, rationale: "Αυτό αφορά πρωτόκολλα όπως το anonymous FTP, όχι την κλιμάκωση πόρων." }
+                ],
+                hint: "Οι πόροι «τεντώνουν» και «μαζεύουν» ανάλογα με τη ζήτηση."
+            },
+            {
+                q: "Πώς επιτυγχάνεται η «οικονομία κλίμακας» στις εφαρμογές νέφους;",
+                options: [
+                    { text: "Με την αγορά ξεχωριστού εξυπηρετητή για κάθε μεμονωμένο χρήστη", correct: false, rationale: "Αυτό θα αύξανε δραματικά το κόστος ανά χρήστη." },
+                    { text: "Με τον διαμοιρασμό κοινών υπολογιστικών πόρων σε πολλούς χρήστες με χαμηλότερο κόστος", correct: true, rationale: "Σωστά! Η συγκέντρωση υποδομών και η κοινή αξιοποίησή τους μειώνει το κόστος λειτουργίας και συντήρησης." },
+                    { text: "Με τη διακοπή λειτουργίας των διακομιστών τις νυχτερινές ώρες", correct: false, rationale: "Οι υπηρεσίες νέφους λειτουργούν αδιάλειπτα 24/7." },
+                    { text: "Με την υποχρεωτική εγκατάσταση εμπορικού λογισμικού σε κάθε συσκευή", correct: false, rationale: "Το νέφος αποφεύγει τις ακριβές τοπικές εγκαταστάσεις." }
+                ],
+                hint: "Όταν πολλοί μοιράζονται μια μεγάλη υποδομή, το κόστος ανά άτομο πέφτει."
+            },
+            {
+                q: "Ποιο μοντέλο υπηρεσιών νέφους είναι το κυρίαρχο σήμερα και απευθύνεται στους τελικούς χρήστες χωρίς να απαιτεί εγκατάσταση λογισμικού;",
+                options: [
+                    { text: "IaaS (Υποδομές ως υπηρεσία)", correct: false, rationale: "Το IaaS απευθύνεται κυρίως σε διαχειριστές δικτύων/συστημάτων." },
+                    { text: "PaaS (Πλατφόρμα ως υπηρεσία)", correct: false, rationale: "Το PaaS απευθύνεται σε προγραμματιστές που αναπτύσσουν εφαρμογές." },
+                    { text: "SaaS (Λογισμικό ως υπηρεσία)", correct: true, rationale: "Σωστά! Στο SaaS (π.χ. Google Docs, Dropbox) ο χρήστης χρησιμοποιεί έτοιμες εφαρμογές μέσω browser." },
+                    { text: "BIOS (Βασικό σύστημα εισόδου/εξόδου)", correct: false, rationale: "Το BIOS είναι υλικολογισμικό εκκίνησης του υπολογιστή και δεν αποτελεί μοντέλο νέφους." }
+                ],
+                hint: "Software as a Service."
+            },
+            {
+                q: "Μια ομάδα προγραμματιστών θέλει να αναπτύξει, να δοκιμάσει και να διαθέσει γρήγορα μια νέα διαδικτυακή εφαρμογή, χωρίς να αγοράσει και να διαχειρίζεται δικούς της εξυπηρετητές. Ποιο μοντέλο θα επιλέξει;",
+                options: [
+                    { text: "SaaS", correct: false, rationale: "Το SaaS προσφέρει έτοιμες εφαρμογές προς χρήση, όχι περιβάλλον ανάπτυξης κώδικα." },
+                    { text: "PaaS", correct: true, rationale: "Σωστά! Το PaaS παρέχει έτοιμα εργαλεία, βάσεις δεδομένων και περιβάλλον εκτέλεσης για προγραμματιστές." },
+                    { text: "IaaS", correct: false, rationale: "Στο IaaS οι προγραμματιστές θα έπρεπε να εγκαταστήσουν και να ρυθμίσουν μόνοι τους λειτουργικά συστήματα και εργαλεία." },
+                    { text: "FTP", correct: false, rationale: "Το FTP είναι πρωτόκολλο μεταφοράς αρχείων." }
+                ],
+                hint: "Platform as a Service – το εργαλείο των προγραμματιστών."
+            },
+            {
+                q: "Ποιο από τα παρακάτω αποτελεί χαρακτηριστικό παράδειγμα υπηρεσίας PaaS (Πλατφόρμα ως υπηρεσία) σύμφωνα με το σχολικό βιβλίο;",
+                options: [
+                    { text: "Google App Engine", correct: true, rationale: "Σωστά! Το Google App Engine αναφέρεται ρητά στο σχολικό βιβλίο ως παράδειγμα PaaS." },
+                    { text: "Dropbox", correct: false, rationale: "Το Dropbox είναι εφαρμογή τελικού χρήστη (SaaS)." },
+                    { text: "Microsoft Word Online", correct: false, rationale: "Το Word Online είναι εφαρμογή γραφείου για τελικούς χρήστες (SaaS)." },
+                    { text: "Amazon EC2", correct: false, rationale: "Το Amazon EC2 παρέχει εικονικές μηχανές και ανήκει στο επίπεδο IaaS." }
+                ],
+                hint: "Περιέχει τη λέξη «Engine» και ανήκει στην Google."
+            },
+            {
+                q: "Στο μοντέλο IaaS (Υποδομές ως υπηρεσία), ποια από τα παρακάτω στοιχεία ελέγχει και διαχειρίζεται ο καταναλωτής;",
+                options: [
+                    { text: "Τα φυσικά κτίρια και την ψύξη των κέντρων δεδομένων", correct: false, rationale: "Η φυσική υποδομή ανήκει και συντηρείται αποκλειστικά από τον πάροχο νέφους." },
+                    { text: "Τα λειτουργικά συστήματα και την αποθήκευση των πληροφοριών", correct: true, rationale: "Σωστά! Στο IaaS ο χρήστης ελέγχει τα λειτουργικά συστήματα, τις εφαρμογές και την αποθήκευση, αλλά όχι το φυσικό υλικό." },
+                    { text: "Κανένα στοιχείο, χρησιμοποιεί μόνο έτοιμο γραφικό περιβάλλον", correct: false, rationale: "Αυτό ισχύει στο SaaS, όχι στο IaaS." },
+                    { text: "Την καλωδίωση δικτύου του παρόχου", correct: false, rationale: "Το φυσικό δίκτυο ελέγχεται από τον πάροχο." }
+                ],
+                hint: "Ο χρήστης νοικιάζει «άδειες» εικονικές μηχανές και στήνει το λογισμικό του."
+            },
+            {
+                q: "Ποια είναι η βασική διαφορά ανάμεσα σε ένα «δημόσιο» (public) και ένα «ιδιωτικό» (private) υπολογιστικό νέφος στο επίπεδο IaaS;",
+                options: [
+                    { text: "Το δημόσιο νέφος είναι πάντα δωρεάν, ενώ το ιδιωτικό επί πληρωμή", correct: false, rationale: "Και τα δημόσια νέφη (π.χ. AWS) χρεώνουν τη χρήση υποδομών." },
+                    { text: "Στο δημόσιο νέφος οι υποδομές μοιράζονται με άλλους χρήστες, ενώ στο ιδιωτικό βρίσκονται στον ιδιωτικό δικτυακό χώρο της επιχείρησης", correct: true, rationale: "Σωστά! Το ιδιωτικό νέφος εξυπηρετεί αποκλειστικά έναν οργανισμό για αυξημένο έλεγχο και ασφάλεια." },
+                    { text: "Το ιδιωτικό νέφος δεν χρησιμοποιεί δίκτυο υπολογιστών", correct: false, rationale: "Και τα δύο βασίζονται σε δικτυακές υποδομές." },
+                    { text: "Το δημόσιο νέφος υποστηρίζει μόνο SaaS, ενώ το ιδιωτικό μόνο PaaS", correct: false, rationale: "Ο διαχωρισμός δημόσιου/ιδιωτικού αφορά την ιδιοκτησία και διάθεση της υποδομής." }
+                ],
+                hint: "Πού βρίσκονται οι εξυπηρετητές και ποιος τους μοιράζεται;"
+            },
+            {
+                q: "Σε ποια από τις παρακάτω περιπτώσεις η χρήση υπηρεσιών νέφους (IaaS/PaaS) ΔΕΝ αποτελεί την καλύτερη επιλογή;",
+                options: [
+                    { text: "Όταν δεν υπάρχει οικονομική ευχέρεια για αγορά ακριβού εξοπλισμού", correct: false, rationale: "Αυτός είναι βασικός λόγος για να επιλέξει κάποιος το νέφος." },
+                    { text: "Όταν τα δεδομένα δεν επιτρέπεται να αποθηκευτούν εκτός της δικαιοδοσίας του χρήστη", correct: true, rationale: "Σωστά! Νομικοί περιορισμοί ή αυστηρές απαιτήσεις εμπιστευτικότητας επιβάλλουν τοπική φύλαξη." },
+                    { text: "Όταν μια νεοφυής επιχείρηση χρειάζεται γρήγορη επέκταση πόρων", correct: false, rationale: "Η ελαστικότητα του νέφους είναι ιδανική για αναπτυσσόμενες επιχειρήσεις." },
+                    { text: "Όταν απαιτείται πρόσβαση από πολλαπλές γεωγραφικές τοποθεσίες", correct: false, rationale: "Το νέφος διευκολύνει ακριβώς την απομακρυσμένη πρόσβαση." }
+                ],
+                hint: "Σκεφτείτε ευαίσθητα κρατικά, στρατιωτικά ή ιατρικά δεδομένα."
+            }
+        ];
+
+        const letters = ["Α", "Β", "Γ", "Δ"];
+        let currentIdx = 0;
+        let score = 0;
+        let answered = false;
+        let soundEnabled = true;
+        let autoReadEnabled = false;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === "suspended") {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
+
+            const now = ctx.currentTime;
+            if (type === "correct") {
+                [523.25, 659.25, 783.99].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                    gain.gain.setValueAtTime(0.15, now + i * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.35);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + i * 0.08);
+                    osc.stop(now + i * 0.08 + 0.36);
+                });
+            } else if (type === "wrong") {
+                [260, 195].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+                    gain.gain.setValueAtTime(0.18, now + i * 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.35);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + i * 0.14);
+                    osc.stop(now + i * 0.14 + 0.36);
+                });
+            } else if (type === "click") {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(440, now);
+                gain.gain.setValueAtTime(0.07, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.09);
+            } else if (type === "fanfare") {
+                [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(freq, now + i * 0.11);
+                    gain.gain.setValueAtTime(0.16, now + i * 0.11);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.5);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + i * 0.11);
+                    osc.stop(now + i * 0.11 + 0.52);
+                });
+            }
+        }
+
+        function speakText(text) {
+            if (!("speechSynthesis" in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = "el-GR";
+            utter.rate = 0.98;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function readCurrentQuestion() {
+            const item = questions[currentIdx];
+            let fullText = `Ερώτηση ${currentIdx + 1}. ${item.q} `;
+            item.options.forEach((opt, i) => {
+                fullText += `Επιλογή ${letters[i]}: ${opt.text}. `;
+            });
+            speakText(fullText);
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+            const isDark = document.body.classList.contains("dark");
+            const btn = document.getElementById("theme-toggle");
+            btn.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+            btn.classList.toggle("active", isDark);
+            playTone("click");
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById("sound-toggle");
+            btn.textContent = soundEnabled ? "🔊 Ήχος: Ναι" : "🔇 Ήχος: Όχι";
+            btn.classList.toggle("active", soundEnabled);
+            if (soundEnabled) playTone("click");
+        }
+
+        function toggleAutoRead() {
+            autoReadEnabled = !autoReadEnabled;
+            const btn = document.getElementById("tts-toggle");
+            btn.textContent = autoReadEnabled ? "🗣️ Αυτόματη Ανάγνωση: Ναι" : "🗣️ Αυτόματη Ανάγνωση: Όχι";
+            btn.classList.toggle("active", autoReadEnabled);
+            playTone("click");
+            if (autoReadEnabled) {
+                readCurrentQuestion();
+            } else if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function loadQuestion() {
+            answered = false;
+            const item = questions[currentIdx];
+            document.getElementById("q-counter").textContent = `Ερώτηση ${currentIdx + 1} από ${questions.length}`;
+            document.getElementById("score-live").textContent = `Σκορ: ${score}`;
+            document.getElementById("progress-fill").style.width = `${(currentIdx / questions.length) * 100}%`;
+            document.getElementById("question-text").textContent = item.q;
+
+            const hintBox = document.getElementById("hint-box");
+            hintBox.style.display = "none";
+            hintBox.textContent = "💡 " + item.hint;
+
+            const feedbackBox = document.getElementById("feedback-box");
+            feedbackBox.className = "feedback-box";
+            feedbackBox.textContent = "";
+
+            document.getElementById("next-btn").style.display = "none";
+            document.getElementById("hint-btn").style.display = "inline-block";
+
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerHTML = `<span class="option-letter">${letters[idx]}.</span><span>${opt.text}</span>`;
+                btn.onclick = () => selectOption(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            if (autoReadEnabled) {
+                readCurrentQuestion();
+            }
+        }
+
+        function selectOption(selectedIdx, btnElement) {
+            if (answered) return;
+            answered = true;
+
+            const item = questions[currentIdx];
+            const buttons = document.querySelectorAll(".option-btn");
+            const feedbackBox = document.getElementById("feedback-box");
+
+            buttons.forEach((b, idx) => {
+                b.disabled = true;
+                if (item.options[idx].correct) {
+                    b.classList.add("correct");
+                }
+            });
+
+            const chosen = item.options[selectedIdx];
+            if (chosen.correct) {
+                score++;
+                document.getElementById("score-live").textContent = `Σκορ: ${score}`;
+                feedbackBox.className = "feedback-box correct";
+                feedbackBox.textContent = "✅ " + chosen.rationale;
+                playTone("correct");
+            } else {
+                btnElement.classList.add("wrong");
+                feedbackBox.className = "feedback-box wrong";
+                feedbackBox.textContent = "❌ " + chosen.rationale;
+                playTone("wrong");
+            }
+
+            if (autoReadEnabled) {
+                speakText(chosen.rationale);
+            }
+
+            document.getElementById("hint-btn").style.display = "none";
+            const nextBtn = document.getElementById("next-btn");
+            nextBtn.textContent = currentIdx === questions.length - 1 ? "Δες τα Αποτελέσματα 🏆" : "Επόμενη Ερώτηση ➔";
+            nextBtn.style.display = "inline-block";
+        }
+
+        function toggleHint() {
+            const hintBox = document.getElementById("hint-box");
+            const willShow = hintBox.style.display !== "block";
+            hintBox.style.display = willShow ? "block" : "none";
+            playTone("click");
+            if (willShow && autoReadEnabled) {
+                speakText("Υπόδειξη: " + questions[currentIdx].hint);
+            }
+        }
+
+        function nextQuestion() {
+            playTone("click");
+            currentIdx++;
+            if (currentIdx < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById("quiz-area").style.display = "none";
+            const resultScreen = document.getElementById("result-screen");
+            resultScreen.style.display = "block";
+            document.getElementById("final-score").textContent = `${score}/${questions.length}`;
+
+            const msg = document.getElementById("result-msg");
+            const sub = document.getElementById("result-sub");
+
+            if (score >= 9) {
+                msg.textContent = "Εξαιρετικά! Κατέχεις πλήρως την ενότητα!";
+                sub.textContent = "Άριστη κατανόηση των χαρακτηριστικών και των μοντέλων υπηρεσιών νέφους.";
+            } else if (score >= 6) {
+                msg.textContent = "Πολύ καλή προσπάθεια!";
+                sub.textContent = "Έχεις κατανοήσει τα βασικά σημεία. Κάνε μια γρήγορη επανάληψη στα μοντέλα IaaS/PaaS/SaaS.";
+            } else {
+                msg.textContent = "Καλή αρχή, αλλά χρειάζεται λίγη εξάσκηση!";
+                sub.textContent = "Ξαναδιάβασε τις ενότητες 13.1 & 13.2 του σχολικού βιβλίου και δοκίμασε ξανά.";
+            }
+
+            playTone("fanfare");
+            if (autoReadEnabled) {
+                speakText(`Ολοκλήρωσες το κουίζ με βαθμολογία ${score} στα ${questions.length}. ${msg.textContent}`);
+            }
+        }
+
+        function restartQuiz() {
+            playTone("click");
+            currentIdx = 0;
+            score = 0;
+            document.getElementById("result-screen").style.display = "none";
+            document.getElementById("quiz-area").style.display = "block";
+            loadQuestion();
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
